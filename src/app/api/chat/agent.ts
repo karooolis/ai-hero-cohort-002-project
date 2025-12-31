@@ -3,6 +3,7 @@ import {
   LanguageModel,
   StopCondition,
   UIMessage,
+  ToolSet,
 } from "ai";
 import { MyMessage } from "./route";
 import { searchTool } from "./search-tool";
@@ -27,6 +28,7 @@ export const createAgent = (opts: {
   stopWhen: StopCondition<any>;
   memories: DB.Memory[];
   relatedChats: DB.Chat[];
+  mcpTools: ToolSet;
 }) =>
   new Agent({
     model: opts.model,

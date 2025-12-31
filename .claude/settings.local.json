@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs ls:*)",
+      "Bash(git -C /Users/karolis/Code/learning/cohort-002-project log --oneline -15)"
+    ]
+  }
+}

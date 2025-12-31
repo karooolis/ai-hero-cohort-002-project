@@ -2,6 +2,7 @@ import { searchMemories } from "@/app/memory-search";
 import { searchMessages } from "@/app/message-search";
 import { reflectOnChat } from "@/app/reflect-on-chat";
 import { searchForRelatedChats } from "@/app/search-for-related-chats";
+import { getMCPTools } from "./mcp";
 import {
   appendToChatMessages,
   createChat,
@@ -128,12 +129,15 @@ export async function POST(req: Request) {
 
       const relatedChats = await searchForRelatedChats(chatId, messages);
 
+      const mcpTools = await getMCPTools();
+
       const agent = createAgent({
         memories: memories.map((memory) => memory.item),
         relatedChats: relatedChats.map((chat) => chat.item),
         messages: messageHistoryForLLM,
         model: google("gemini-2.5-flash"),
         stopWhen: stepCountIs(10),
+        mcpTools: mcpTools,
       });
 
       const result = agent.stream({
